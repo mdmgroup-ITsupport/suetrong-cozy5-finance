@@ -197,4 +197,14 @@ const line=(n,g,c)=>{const a=all.map(i=>g([i]));return tr(n,a,g(all),c)};
 $('tb').innerHTML=`<thead><tr><th scope="col">รายการ</th>${M.map(m=>`<th scope="col">${m}</th>`).join('')}<th scope="col">รวม</th></tr></thead><tbody>`+tr('เงินยกมาต้นเดือน',[OPEN,...bal.slice(0,-1)],null)+line('รายรับ',inT,'t a')+OUT.map(c=>line(c[0],s=>sum(c[1].map(r=>at(r,s))))).join('')+line('รวมรายจ่าย',outT,'t b')+line('รับหักจ่าย',s=>inT(s)-outT(s))+tr('เงินคงเหลือสิ้นเดือน',bal,null,'t z')+'</tbody>';
 show();
 }
-</script></body></html>
+</script><!--POP-->
+<style>#pop{border:0;padding:0;margin:auto;border-radius:20px;width:min(460px,92vw,calc((100dvh - 104px)*.8));max-width:none;max-height:none;overflow:hidden;background:#fff}#pop::backdrop{background:#0b1838cc}#pop img{display:block;width:100%;aspect-ratio:4/5}
+#pop button{font:600 16px/1.3 Prompt,sans-serif;min-height:48px;border:0;border-radius:12px;cursor:pointer;color:#12275a}#pop button:focus-visible{outline:3px solid #ff7a26;outline-offset:2px}
+#pop .x{position:absolute;top:10px;right:10px;width:46px;height:46px;min-height:0;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0005;display:grid;place-items:center}#pop .r{display:grid;grid-template-columns:1.5fr 1fr;gap:10px;padding:12px}#pop .h{background:#e6edf8}#pop .k{background:#ffc02e}</style>
+<dialog id="pop" aria-label="การ์ดอวยพรวันคริสต์มาส"><img id="popi" alt="Merry Christmas สุขสันต์วันคริสต์มาส ขอให้ลูกบ้านทุกท่านและครอบครัวมีความสุข สุขภาพแข็งแรง อบอุ่นกับคนที่รัก ขอบคุณที่ไว้วางใจให้เราดูแลบ้านของคุณ ด้วยความปรารถนาดี จากนิติบุคคลหมู่บ้านจัดสรร ซื่อตรง โคซี่ บางบัวทอง เฟส 5 บริหารโดย บริษัท เอ็มดีเอ็ม แมเนจเม้นท์ กรุ๊ป จำกัด"><button type="button" class="x" aria-label="ปิด"><svg width="20" height="20" viewBox="0 0 20 20" stroke="#12275a" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17"/></svg></button><div class="r"><button type="button" class="h">ไม่แสดงอีกวันนี้</button><button type="button" class="k">ปิด</button></div></dialog>
+<script>(()=>{const LAST='2026-12-26',K='cozy5-pop-hide',d=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Bangkok'}),p=document.getElementById('pop'),i=document.getElementById('popi');
+let h='';try{h=localStorage.getItem(K)}catch(e){}
+p.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.className==='h')try{localStorage.setItem(K,d)}catch(x){}if(b||e.target===p)p.close()});
+if(d>LAST||h===d)return;i.onload=()=>{if(!document.querySelector('dialog[open]'))p.showModal()};i.src='news/img/xmas-2569.jpg'})()</script>
+<!--/POP-->
+</body></html>
