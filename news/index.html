@@ -104,7 +104,7 @@ const ALBUMS=[
 {t:'ดูแลสวนและปรับภูมิทัศน์',d:'กันยายน 2569',i:'tree',b:'#cfe8fb',pics:['img/garden-2569-1.jpg']},
 {t:'ซ่อมบำรุงทรัพย์สินส่วนกลาง',d:'ตุลาคม 2569',i:'i2',b:'#ffc02e',pics:[]},
 {t:'ตรวจกล้องวงจรปิดและไม้กั้นขาออก',d:'พฤศจิกายน 2569',i:'gate',b:'#ffd9b8',pos:'50% 82%',pics:['img/gate-2569-1.jpg']},
-{t:'เตรียมจัดประชุมสามัญ',d:'พฤศจิกายน 2569',i:'i1',b:'#ff9a55',pics:[]},
+{t:'ประชุมใหญ่',d:'ปี 2569',i:'i1',b:'#ff9a55',pos:'50% 60%',pics:['img/meeting-2569-1.jpg']},
 {t:'กิจกรรมของลูกบ้าน',d:'ปี 2569',i:'cam',b:'#cfe8fb',pics:[]}];
 const $=i=>document.getElementById(i),R=[-2,1.4,-1,1.8,-1.6,1.2],P=['#f0563f','#1d5fae','#5fae5b','#ffc02e','#12275a','#f0563f'];
 $('cork').innerHTML=ALBUMS.map((a,i)=>{const n=a.pics.length,T=n?'button':'div';return `<${T} class="pol"${n?` type="button" data-alb="${i}"`:''} style="--r:${R[i%6]}deg;--p:${P[i%6]};--b:${a.b}"><div class="pic">${n?`<img src="${a.pics[0]}" alt="" loading="lazy" style="object-position:${a.pos||'50% 50%'}"><em>${n} ภาพ</em>`:`<svg class="st" viewBox="0 0 120 120" aria-hidden="true"><use href="#${a.i}"/></svg><em>รอเพิ่มภาพ</em>`}</div><h3>${a.t}</h3><p>${a.d}</p></${T}>`}).join('');
