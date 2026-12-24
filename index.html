@@ -75,6 +75,8 @@ header small{display:block;font-size:14px;color:var(--soft);font-weight:400}
 <g id="i4" stroke="#7a4a00" stroke-width="4" stroke-linejoin="round"><ellipse cx="60" cy="98" rx="42" ry="13" fill="#e79a12"/><ellipse cx="60" cy="88" rx="42" ry="13" fill="#ffc02e"/><circle cx="60" cy="50" r="40" fill="#ffcf4d"/><circle cx="60" cy="50" r="31" fill="none" stroke="#e79a12" stroke-width="3"/><use href="#face" x="60" y="46"/></g>
 <g id="i5" stroke="#26304a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20h14l14 62h64" fill="none" stroke-width="6"/><path d="M22 32h90l-12 44H32z" fill="#6cc069"/><use href="#face" x="66" y="48"/><circle cx="42" cy="100" r="10" fill="#fff"/><circle cx="88" cy="100" r="10" fill="#fff"/></g>
 <g id="i6" stroke="#26304a" stroke-width="4" stroke-linejoin="round"><path d="M22 8h54l24 24v80l-13-8-13 8-14-8-14 8-13-8-11 8z" fill="#fff"/><path d="M76 8v24h24z" fill="#cfe0f7"/><path d="M38 84h44" stroke="#aeb8cc"/><use href="#face" x="60" y="54"/></g>
+<g id="i7" stroke="#26304a" stroke-width="4" stroke-linejoin="round"><path d="M52 78h16v34H52z" fill="#a8682f"/><path d="M60 6q20 0 24 16 20 2 20 22 0 24-26 24-8 14-18 14t-18-14q-26 0-26-24 0-20 20-22Q40 6 60 6z" fill="#7cc96a"/><use href="#face" x="60" y="44"/></g>
+<g id="i8" stroke="#26304a" stroke-width="4" stroke-linejoin="round"><path d="M20 50h80v60H20z" fill="#fff"/><path d="M8 54 60 10l52 44-9 9-43-36-43 36z" fill="#ff7a24"/><path d="M50 92h20v18H50z" fill="#ffc02e" stroke-width="3"/><use href="#face" x="60" y="66"/></g>
 </defs></svg>
 <style>
 .sec{padding-block:clamp(40px,5vw,64px)}.sub{max-width:62ch;margin-top:4px}
@@ -98,16 +100,16 @@ header small{display:block;font-size:14px;color:var(--soft);font-weight:400}
 .cat{background:#ffe9d3}
 .tiles{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .tile{flex:1 1 300px;background:var(--b);color:var(--t,var(--ink));padding:20px;display:flex;flex-direction:column}
-.tile:first-child{flex-basis:560px}@media(max-width:640px){.tile:first-child{flex-basis:300px}}
-.hd{display:flex;gap:16px;align-items:center}.hd svg{width:84px;height:84px}.tile:first-child .hd svg{width:112px;height:112px}
-.hd .big{font-size:26px}.tile:first-child .big{font-size:clamp(30px,4vw,42px)}
+.gh{font-size:21px;margin-top:28px}.tile .rows{margin-bottom:auto}.tile .rows .tot{font-weight:700;border-top-width:2px}.sum{margin-top:10px;border-radius:18px;background:#fff;padding:18px 22px;font-size:17px}.sum div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:7px 0}.sum .n{font-weight:600}.sum .all{border-top:2px solid var(--navy);font-size:21px;font-weight:700}.sum .all .n{font-weight:700}
+.hd{display:flex;gap:16px;align-items:center}.hd svg{width:84px;height:84px}
+.hd .big{font-size:26px}
 .meter{height:12px;border-radius:9px;background:#ffffff80;box-shadow:inset 0 0 0 1px #12275a1f;margin:14px 0 4px;overflow:hidden}.meter i{display:block;height:100%;border-radius:9px;background:var(--f)}
 .tile .rows{margin-top:8px}.tile .rows div{border-color:color-mix(in srgb,currentColor 22%,transparent)}
 .tile .rows div:first-child{border-top:0}
 .tile details{font-size:15px}.tile summary{min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline;text-underline-offset:4px;list-style:none}.tile summary::-webkit-details-marker{display:none}
 </style>
 <svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40Q300-20 640 28t560-6v38H0z" fill="#ffe9d3"/></svg>
-<div class="cat"><div class="w sec" style="padding-top:12px"><h2 id="ct"></h2><p class="sub">เรียงจากหมวดที่จ่ายมากที่สุด</p><div class="tiles" id="cats"></div></div>
+<div class="cat"><div class="w sec" style="padding-top:12px"><h2 id="ct"></h2><h3 class="gh">รายจ่ายหลัก 3 รายการ</h3><div class="tiles" id="mainc" style="margin-top:12px"></div><h3 class="gh">รายจ่ายอื่น ๆ</h3><div class="tiles" id="cats" style="margin-top:12px"></div><div class="sum" id="sum"></div></div>
 <svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22Q280 70 620 26t580 10v24H0z" fill="#12275a"/></svg></div>
 
 <style>
@@ -117,7 +119,7 @@ header small{display:block;font-size:14px;color:var(--soft);font-weight:400}
 </style>
 <div class="see"><div class="w sec" style="padding-top:16px"><h2>เรื่องที่ควรรู้จากงบเดือนพฤศจิกายน</h2><div class="g">
 <section class="c" style="background:var(--yellow)"><div class="hd"><svg class="st" viewBox="0 0 120 120" aria-hidden="true"><use href="#i6"/></svg><b class="n">89,190</b></div><h3>เป็นรายจ่ายนอกเหนือจากเดือนปกติ</h3><div class="rows" style="margin:0"><div><span>ค่าบริหารจัดการของเดือน ต.ค.</span><span class="n">45,760</span></div><div><span>เงินทดรองจัดประชุมสามัญ</span><span class="n">25,000</span></div><div><span>ค่าจัดทำบัญชี ม.ค.–ส.ค.</span><span class="n">18,430</span></div></div><p>หากไม่รวมสามรายการนี้ เดือนนี้จ่าย 204,524</p></section>
-<section class="c" style="background:var(--sky)"><div class="hd"><svg class="st" viewBox="0 0 120 120" aria-hidden="true"><use href="#i0"/></svg><b class="n">52%</b></div><h3>ของรายจ่ายสามเดือนเป็นค่าสัญญาจ้าง</h3><div class="rows" style="margin:0"><div><span>ค่ารักษาความปลอดภัย</span><span class="n">333,050</span></div><div><span>ค่าบริหารจัดการนิติบุคคล</span><span class="n">137,280</span></div></div><p>เป็นรายจ่ายก้อนใหญ่ที่สุดของหมู่บ้าน</p></section>
+<section class="c" style="background:var(--sky)"><div class="hd"><svg class="st" viewBox="0 0 120 120" aria-hidden="true"><use href="#i0"/></svg><b class="n">52%</b></div><h3>ของรายจ่ายสามเดือนเป็นค่า รปภ. และค่าบริหาร</h3><div class="rows" style="margin:0"><div><span>ค่ารักษาความปลอดภัย</span><span class="n">333,050</span></div><div><span>ค่าบริหารจัดการนิติบุคคล</span><span class="n">137,280</span></div></div><p>รวม 470,330 จากรายจ่ายทั้งหมด 908,262</p></section>
 <section class="c" style="background:var(--orange)"><div class="hd"><svg class="st" viewBox="0 0 120 120" aria-hidden="true"><use href="#i2"/></svg><b class="n">2,040</b></div><h3>คือค่าซ่อมบำรุงเดือนนี้ ลดลงจาก 73,287 ในเดือนตุลาคม</h3><p>เดือนตุลาคมมีงานใหญ่สองงาน</p><div class="rows" style="margin:0"><div><span>ซ่อมทรัพย์สินส่วนกลาง</span><span class="n">44,797</span></div><div><span>ระบบไฟฟ้าแสงสว่าง</span><span class="n">28,490</span></div></div></section>
 </div></div>
 <svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40Q300-20 640 28t560-6v38H0z" fill="#fff"/></svg></div>
@@ -140,14 +142,19 @@ footer{background:var(--orange)}footer .w{padding-block:26px;display:flex;gap:22
 const M=['ก.ย. 69','ต.ค. 69','พ.ย. 69'],OPEN=2741466.08,OPENL='ส.ค. 69';
 const IN=[['ค่าบริการสาธารณะ (ค่าส่วนกลาง)',63359,20567.2,55723.3],['ค่าปรับ',0,100,3011.14],['คีย์การ์ด',1800,600,0],['รายรับอื่น',2000,0,.01]];
 const OUT=[
-['ค่าสัญญาจ้าง',[['ค่าบริการรักษาความปลอดภัย',166524.8,83262.4,83262.4],['ค่าบริหารจัดการนิติบุคคล',0,45760,91520]]],
-['ดำเนินการและสำนักงาน',[['ค่าดูแลสวนและกวาด',24000,19788,34920],['ค่าเก็บขยะ',29659.2,10440,10440],['ค่าจัดทำบัญชี',0,0,18430],['ค่าขนขยะ',7000,5220,5220],['ค่าดำเนินการทางกฎหมาย',15000,0,0],['อุปกรณ์และของใช้สำนักงาน',1890,3404.3,3937],['ค่าใช้จ่ายเบ็ดเตล็ด',2000,663,0],['ค่าใช้จ่ายในการประชุม',2000,0,0],['ค่าธรรมเนียม',1830,125,15],['ค่าพาหนะ',0,1154,88],['ค่าไปรษณีย์',0,38,85],['ค่าถ่ายเอกสาร',0,60,0]]],
+['ค่าบริหารจัดการนิติบุคคล',[['ค่าบริหารจัดการนิติบุคคล',0,45760,91520]]],
+['ค่าบริการรักษาความปลอดภัย',[['ค่าบริการรักษาความปลอดภัย',166524.8,83262.4,83262.4]]],
+['ค่าคนสวนและกวาด',[['ค่าคนสวนและกวาด',24000,19788,34920]]],
+['ดำเนินการและสำนักงาน',[['ค่าเก็บขยะ',29659.2,10440,10440],['ค่าจัดทำบัญชี',0,0,18430],['ค่าขนขยะ',7000,5220,5220],['ค่าดำเนินการทางกฎหมาย',15000,0,0],['อุปกรณ์และของใช้สำนักงาน',1890,3404.3,3937],['ค่าใช้จ่ายเบ็ดเตล็ด',2000,663,0],['ค่าใช้จ่ายในการประชุม',2000,0,0],['ค่าธรรมเนียม',1830,125,15],['ค่าพาหนะ',0,1154,88],['ค่าไปรษณีย์',0,38,85],['ค่าถ่ายเอกสาร',0,60,0]]],
 ['ซ่อมแซมบำรุงรักษา',[['ทรัพย์สินส่วนกลาง',7977,44796.8,2040],['ระบบไฟฟ้าและแสงสว่าง',25630,28490,0],['งานสวนและภูมิทัศน์',7700,0,0],['วัสดุสิ้นเปลืองงานช่าง',4118,0,0],['พื้นที่ส่วนกลาง',1195,0,0]]],
 ['สาธารณูปโภค',[['ค่าไฟฟ้า',12320.89,11969.09,11790.97],['อินเทอร์เน็ต',2461,0,1793.8],['ค่าน้ำประปา',0,1560.6,370.27],['ค่าโทรศัพท์',145.52,181.2,0]]],
 ['เงินทดรองและเงินสดย่อย',[['เงินทดรองจ่ายจัดประชุม',0,0,25000],['ตั้งวงเงินสดย่อย',10000,0,0]]],
 ['จัดซื้อทรัพย์สิน',[['เครื่องตัดหญ้าแบบรถเข็น',7300,0,0],['รถเข็นคนสวน 2 คัน',7000,0,0],['เครื่องพิมพ์',0,3450.5,0],['เลื่อยตัดแต่งพุ่มไม้',3200,0,0],['จักรยาน',0,2800,0]]],
 ['ภาษีหัก ณ ที่จ่าย',[['ภาษีหัก ณ ที่จ่าย',4906.2,7527,4801.8]]]];
-const LOOK={'ค่าสัญญาจ้าง':[0,'#12275a','#ffc02e','#fff'],'ดำเนินการและสำนักงาน':[1,'#ffc02e','#12275a'],'ซ่อมแซมบำรุงรักษา':[2,'#cfe8fb','#1d5fae'],'สาธารณูปโภค':[3,'#fff','#e85d0c'],'เงินทดรองและเงินสดย่อย':[4,'#ff7a24','#12275a'],'จัดซื้อทรัพย์สิน':[5,'#fff5c9','#12275a'],'ภาษีหัก ณ ที่จ่าย':[6,'#ffc6a0','#12275a']};
+// งวดที่จ่าย ตามรายละเอียดประกอบงบ: ชื่อหมวด -> เดือนที่ -> รายการ
+const PAID={'ค่าบริหารจัดการนิติบุคคล':{2:[['งวดเดือน ต.ค. 69',45760],['งวดเดือน พ.ย. 69',45760]]},'ค่าบริการรักษาความปลอดภัย':{2:[['งวดเดือน พ.ย. 69',83262.4]]},'ค่าคนสวนและกวาด':{2:[['งวดเดือน ต.ค. 69',34920]]}};
+const MAIN=3; // สามหมวดแรกใน OUT คือรายจ่ายหลัก
+const LOOK={'ค่าบริหารจัดการนิติบุคคล':[8,'#12275a','#ffc02e','#fff'],'ค่าบริการรักษาความปลอดภัย':[0,'#cfe8fb','#1d5fae'],'ค่าคนสวนและกวาด':[7,'#ffc02e','#12275a'],'ดำเนินการและสำนักงาน':[1,'#fff','#e85d0c'],'ซ่อมแซมบำรุงรักษา':[2,'#cfe8fb','#1d5fae'],'สาธารณูปโภค':[3,'#ffc02e','#12275a'],'เงินทดรองและเงินสดย่อย':[4,'#ff7a24','#12275a'],'จัดซื้อทรัพย์สิน':[5,'#fff5c9','#12275a'],'ภาษีหัก ณ ที่จ่าย':[6,'#ffc6a0','#12275a']};
 const SAV=[992432.35,992432.35,992432.35],CUR=[1472335.12,1222912.43,987932.64],PETTY=10000;
 const $=i=>document.getElementById(i),sum=a=>a.reduce((x,y)=>x+y,0),all=M.map((_,i)=>i);
 const f=(v,d=2)=>Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -166,14 +173,18 @@ const show=()=>{
  $('nv').innerHTML=big(N);$('nd').textContent=N<0?`${nm} จ่ายมากกว่ารับ`:`${nm} รับมากกว่าจ่าย`;
  $('iv').innerHTML=big(I);$('ev').innerHTML=big(O);
  $('ir').innerHTML=IN.map(r=>[r[0],at(r,s)]).filter(r=>r[1]>0).map(r=>row(r[0],f(r[1]))).join('');
- const C=OUT.map(c=>[c[0],sum(c[1].map(r=>at(r,s))),c[1].map(r=>[r[0],at(r,s)]).filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1])]).filter(c=>c[1]>0).sort((a,b)=>b[1]-a[1]),mx=C[0][1];
- $('er').innerHTML=C.slice(0,3).map(c=>row(c[0],f(c[1]))).join('');
+ const cat=c=>{const t=sum(c[1].map(r=>at(r,s)));let it=c[1].map(r=>[r[0],at(r,s)]).filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]);
+  if(c[1].length===1&&t>0)it=sel<0?M.map((m,i)=>['จ่ายเดือน '+m,c[1][0][i+1]]):(PAID[c[0]]?.[sel]||[['จ่ายเดือน '+M[sel],t]]);
+  return [c[0],t,it]};
+ const A=OUT.slice(0,MAIN).map(cat),Z=OUT.slice(MAIN).map(cat).filter(c=>c[1]>0).sort((a,b)=>b[1]-a[1]),tA=sum(A.map(c=>c[1])),tZ=sum(Z.map(c=>c[1]));
+ $('er').innerHTML=A.map(c=>row(c[0],f(c[1]))).join('')+row('รายจ่ายอื่น ๆ '+Z.length+' หมวด',f(tZ));
  $('br').innerHTML=row('บัญชีออมทรัพย์ กสิกรไทย',f(SAV[e]))+row('บัญชีกระแสรายวัน กสิกรไทย',f(CUR[e]));
  $('bn').textContent=`มีเงินสดย่อยที่สำนักงานอีก ${f(PETTY,0)} แยกจากยอดคงเหลือ`;
  $('ct').textContent=(sel<0?'สามเดือน':'เดือน '+nm)+' จ่ายค่าอะไรบ้าง';
- const open=new Set([...document.querySelectorAll('#cats details[open]')].map(d=>d.dataset.c));
- $('cats').innerHTML=C.map(c=>{const [ic,bg,fill,tx]=LOOK[c[0]],r=c[2].map(x=>row(x[0],f(x[1])));
-  return `<section class="c tile" style="--b:${bg};--f:${fill};--t:${tx||'var(--ink)'}"><div class="hd"><svg class="st" viewBox="0 0 120 120" aria-hidden="true"><use href="#i${ic}"/></svg><div><h3>${c[0]}</h3><div class="big n">${big(c[1])}</div></div></div><div class="meter"><i style="width:${c[1]/O*100}%"></i></div><p>${(c[1]/O*100).toFixed(1)}% ของรายจ่าย</p>${r.length>1||c[2][0][0]!==c[0]?`<div class="rows">${r.slice(0,3).join('')}</div>`:''}${r.length>3?`<details data-c="${c[0]}"${open.has(c[0])?' open':''}><summary>ดูอีก ${r.length-3} รายการ</summary><div class="rows">${r.slice(3).join('')}</div></details>`:''}</section>`}).join('');
+ const tile=c=>{const [ic,bg,fill,tx]=LOOK[c[0]];
+  return `<section class="c tile" style="--b:${bg};--f:${fill};--t:${tx||'var(--ink)'}"><div class="hd"><svg class="st" viewBox="0 0 120 120" aria-hidden="true"><use href="#i${ic}"/></svg><div><h3>${c[0]}</h3><div class="big n">${big(c[1])}</div></div></div><div class="meter"><i style="width:${c[1]/O*100}%"></i></div><p>${(c[1]/O*100).toFixed(1)}% ของรายจ่ายทั้งหมด</p>${c[1]>0?`<div class="rows">${c[2].map(x=>row(x[0],f(x[1]))).join('')}<div class="tot"><span>รวม</span><span class="n">${f(sum(c[2].map(x=>x[1])))}</span></div></div>`:'<p>ไม่มีการจ่ายในเดือนนี้</p>'}</section>`};
+ $('mainc').innerHTML=A.map(tile).join('');$('cats').innerHTML=Z.map(tile).join('');
+ $('sum').innerHTML=row('รายจ่ายหลัก 3 รายการ',f(tA))+row('รายจ่ายอื่น ๆ '+Z.length+' หมวด',f(tZ))+`<div class="all"><span>รวมรายจ่ายทั้งหมด</span><span class="n">${f(O)}</span></div>`;
 };
 $('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sel=+b.dataset.k;show()}});
 const B=[OPEN,...bal],BL=[OPENL,...M],bm=Math.max(...B);
