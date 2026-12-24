@@ -75,9 +75,9 @@ nav{display:flex;gap:4px;background:var(--cream);padding:4px;border-radius:14px}
 
 <style>
 .alb{background:var(--orange)}.alb .sub{color:var(--ink)}
-.cork{margin-top:24px;border:12px solid #b8733a;border-radius:22px;background:#e9c08d radial-gradient(#d9a76c 1.4px,transparent 1.6px) 0 0/15px 15px;padding:clamp(20px,3.4vw,40px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,38px) clamp(16px,2.6vw,32px)}
-@media(max-width:860px){.cork{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.cork{grid-template-columns:minmax(0,1fr);border-width:9px}}
-.pol{background:#fff;padding:12px 12px 16px;border-radius:5px;position:relative;box-shadow:0 8px 16px #5b2a1040;transform:rotate(var(--r));color:var(--ink);text-align:left;border:0;display:block;width:100%}
+.cork{margin-top:24px;border:12px solid #b8733a;border-radius:22px;background:#e9c08d radial-gradient(#d9a76c 1.4px,transparent 1.6px) 0 0/15px 15px;padding:clamp(20px,3.4vw,40px);--n:3;--g:clamp(16px,2.6vw,32px);display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(22px,3vw,38px) var(--g)}
+@media(max-width:860px){.cork{--n:2}}@media(max-width:480px){.cork{--n:1;border-width:9px}}
+.pol{background:#fff;padding:12px 12px 16px;border-radius:5px;position:relative;box-shadow:0 8px 16px #5b2a1040;transform:rotate(var(--r));color:var(--ink);text-align:left;border:0;display:block;width:calc((100% - (var(--n) - 1)*var(--g))/var(--n) - .1px)}
 .pol::before{content:"";position:absolute;top:-9px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffffb0 0 18%,transparent 20%),var(--p);box-shadow:0 3px 4px #0004}
 .pic{aspect-ratio:4/3;display:grid;place-items:center;background:var(--b);border-radius:3px;overflow:hidden;position:relative}.pic svg{width:46%}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .pic em{position:absolute;z-index:1;right:8px;bottom:8px;background:#ffffffe6;border-radius:99px;padding:1px 11px;font-style:normal;font-size:13px;font-weight:500}
@@ -100,12 +100,11 @@ dialog{border:0;padding:0;border-radius:18px;width:min(860px,94vw);max-height:92
 const NEWS=[['ติดตามการชำระค่าส่วนกลาง ประจำปี 2569','img/common-fee-2569.jpg','ประกาศติดตามให้ชำระค่าส่วนกลางประจำปี 2569'],['ขั้นตอนตรวจสอบยอดค่าส่วนกลาง','img/check-balance-steps.jpg','ขั้นตอนตรวจสอบยอดค่าส่วนกลาง 4 ขั้นตอน']];
 // อัลบั้ม: ใส่ชื่อไฟล์ใน pics เช่น ['img/garden-1.jpg','img/garden-2.jpg'] แล้วกรอบจะเปลี่ยนเป็นภาพจริง ภาพแรกเป็นปก
 const ALBUMS=[
-{t:'ซ่อมระบบไฟฟ้าและแสงสว่าง',d:'กันยายน – ตุลาคม 2569',i:'i3',b:'#12275a',pics:[]},
+{t:'งานเปลี่ยนไฟถนน',d:'กันยายน – ตุลาคม 2569',i:'i3',b:'#12275a',pos:'50% 60%',pics:[1,2,3,4,5].map(n=>`img/light-2569-${n}.jpg`)},
 {t:'ดูแลสวนและปรับภูมิทัศน์',d:'กันยายน – ตุลาคม 2569',i:'tree',b:'#cfe8fb',pos:'62% 50%',pics:[2,3,4,5,6,7,8,1].map(n=>`img/garden-2569-${n}.jpg`)},
-{t:'ซ่อมบำรุงทรัพย์สินส่วนกลาง',d:'ตุลาคม 2569',i:'i2',b:'#ffc02e',pics:[]},
+{t:'งานติดตั้งถังดับเพลิงเพิ่มเติม',d:'พร้อมผังจุดติดตั้งในหมู่บ้าน',i:'i2',b:'#ffc02e',pos:'50% 68%',pics:['img/fire-2569-1.jpg','img/fire-2569-2.jpg']},
 {t:'ตรวจซ่อมไม้กั้นขาออก',d:'พฤศจิกายน 2569',i:'gate',b:'#ffd9b8',pos:'50% 60%',pics:['img/gate-2569-2.jpg','img/gate-2569-3.jpg','img/gate-2569-1.jpg']},
-{t:'ประชุมใหญ่วิสามัญ 2569',d:'ภาพบรรยากาศวันประชุม',i:'i1',b:'#ff9a55',pos:'50% 75%',pics:[2,3,4,5,1].map(n=>`img/meeting-2569-${n}.jpg`)},
-{t:'กิจกรรมของลูกบ้าน',d:'ปี 2569',i:'cam',b:'#cfe8fb',pics:[]}];
+{t:'ประชุมใหญ่วิสามัญ 2569',d:'ภาพบรรยากาศวันประชุม',i:'i1',b:'#ff9a55',pos:'50% 75%',pics:[2,3,4,5,1].map(n=>`img/meeting-2569-${n}.jpg`)}];
 const $=i=>document.getElementById(i),R=[-2,1.4,-1,1.8,-1.6,1.2],P=['#f0563f','#1d5fae','#5fae5b','#ffc02e','#12275a','#f0563f'];
 $('cork').innerHTML=ALBUMS.map((a,i)=>{const n=a.pics.length,T=n?'button':'div';return `<${T} class="pol"${n?` type="button" data-alb="${i}"`:''} style="--r:${R[i%6]}deg;--p:${P[i%6]};--b:${a.b}"><div class="pic">${n?`<img src="${a.pics[0]}" alt="" loading="lazy" style="object-position:${a.pos||'50% 50%'}"><em>${n} ภาพ</em>`:`<svg class="st" viewBox="0 0 120 120" aria-hidden="true"><use href="#${a.i}"/></svg><em>รอเพิ่มภาพ</em>`}</div><h3>${a.t}</h3><p>${a.d}</p></${T}>`}).join('');
 const open=(t,list,alt)=>{$('dt').textContent=t;$('pics').innerHTML=list.map((s,i)=>`<img src="${s}" alt="${alt||t+' ภาพที่ '+(i+1)}">`).join('');$('dlg').showModal();$('dlg').scrollTop=0};
